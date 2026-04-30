@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WanderMind — Onboarding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'SegmentAlt';
+      src: url('SegmentAlt/SegmentAlt-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'SegmentAlt';
+      src: url('SegmentAlt/SegmentAlt-Bold.otf') format('opentype');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    :root {
+      --black:     #000000;
+      --gray-900:  #111111;
+      --gray-700:  #333333;
+      --gray-500:  #666666;
+      --gray-400:  #999999;
+      --gray-200:  #CCCCCC;
+      --gray-100:  #EEEEEE;
+      --gray-50:   #F5F5F5;
+      --white:     #FFFFFF;
+      --font-display: 'DM Serif Display', serif;
+      --font-body:    'DM Sans', sans-serif;
+      --font-segment: 'SegmentAlt', 'DM Serif Display', serif;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --max-w: 720px;
+      --px: 24px;
+    }
+    @media (min-width: 700px) { :root { --px: 48px; } }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ════════════════════════
+       APP
+    ════════════════════════ */
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      min-height: 100vh;
+    }
+
+    /* ════════════════════════
+       HEADER
+    ════════════════════════ */
+    .app-header {
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-100);
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--px);
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--gray-900);
+      letter-spacing: -0.02em;
+    }
+
+    /* ════════════════════════
+       PROGRESS — 9 SEGMENTS
+    ════════════════════════ */
+    .progress-wrap {
+      flex-shrink: 0;
+      padding: 12px var(--px);
+      background: var(--white);
+    }
+    .progress-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+    }
+    .progress-seg {
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--gray-100);
+      transition: background 300ms ease;
+    }
+    .progress-seg.filled { background: var(--black); }
+
+    /* ════════════════════════
+       SCREENS
+    ════════════════════════ */
+    .screen { display: none; flex: 1; }
+    .screen.active { display: block; }
+
+    .screen-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 36px var(--px) 80px;
+    }
+    @media (min-width: 700px) {
+      .screen-body { padding: 52px var(--px) 80px; }
+    }
+
+    /* ════════════════════════
+       CONFIRMATION
+    ════════════════════════ */
+    #screen-confirm { display: none; flex: 1; }
+    #screen-confirm.active { display: block; }
+
+    .confirm-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 80px var(--px) 40px;
+    }
+    @media (min-width: 700px) {
+      .confirm-body { padding: 100px var(--px) 40px; }
+    }
+
+    /* ════════════════════════
+       CTA
+    ════════════════════════ */
+    .app-cta {
+      flex-shrink: 0;
+      border-top: 1px solid var(--gray-100);
+      background: var(--white);
+      padding: 14px var(--px) calc(env(safe-area-inset-bottom, 0px) + 16px);
+    }
+    .app-cta.hidden { display: none; }
+    .app-header.hidden { display: none; }
+    .progress-wrap.hidden { display: none; }
+    .cta-inner { max-width: var(--max-w); margin: 0 auto; }
+
+    .btn-continue {
+      padding: 16px 32px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-lg);
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: opacity 150ms ease;
+      letter-spacing: 0.01em;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (max-width: 699px) { .btn-continue { width: 100%; } }
+    .btn-continue.ready { font-weight: 600; }
+    .btn-continue:active { opacity: 0.78; }
+    .btn-continue:disabled { opacity: 0.28; cursor: not-allowed; }
+
+    /* ════════════════════════
+       TYPOGRAPHY
+    ════════════════════════ */
+    .btn-back {
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--gray-500);
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 150ms ease;
+      margin-bottom: 24px;
+    }
+    .btn-back:hover { color: var(--gray-900); }
+
+    .screen-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.1;
+      color: var(--gray-900);
+      margin-bottom: 10px;
+    }
+    @media (min-width: 700px) { .screen-title { font-size: 38px; } }
+
+    .screen-subtitle {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--gray-500);
+      line-height: 1.55;
+      margin-bottom: 32px;
+    }
+
+    /* ════════════════════════
+       INPUT
+    ════════════════════════ */
+    .input-label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--gray-500);
+      margin-bottom: 8px;
+    }
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--gray-900);
+      background: var(--white);
+      outline: none;
+      transition: border-color 150ms ease;
+      -webkit-appearance: none;
+    }
+    @media (min-width: 700px) { .input-field { max-width: 360px; } }
+    .input-field::placeholder { color: var(--gray-400); }
+    .input-field:focus { border-color: var(--black); }
+
+    /* ════════════════════════
+       CARDS
+    ════════════════════════ */
+    .cards-grid { display: grid; gap: 10px; }
+    .cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .card-option {
+      position: relative;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 16px 44px 16px 16px;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease;
+      text-align: left;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-option .card-label {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--gray-900);
+      display: block;
+      line-height: 1.2;
+      transition: color 150ms ease;
+    }
+    .card-option .card-sublabel {
+      font-family: var(--font-body);
+      font-size: 13px;
+      color: var(--gray-500);
+      display: block;
+      margin-top: 4px;
+      line-height: 1.35;
+      transition: color 150ms ease;
+    }
+    .card-option.selected .card-label { color: var(--white); }
+    .card-option.selected .card-sublabel { color: rgba(255,255,255,0.55); }
+
+    /* ── Indicateur (radio & checkbox) ── */
+    .card-option::after {
+      content: '';
+      position: absolute;
+      top: 16px;
+      right: 14px;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--gray-200);
+      transition: all 150ms ease;
+      flex-shrink: 0;
+    }
+    .card-option.radio::after  { border-radius: 50%; }
+    .card-option.checkbox::after { border-radius: 4px; }
+
+    /* Radio sélectionné — point noir dans anneau blanc */
+    .card-option.radio.selected {
+      background: var(--black);
+      border-color: var(--black);
+    }
+    .card-option.radio.selected::after {
+      border-color: var(--white);
+      background: var(--black);
+      box-shadow: inset 0 0 0 4px var(--white);
+    }
+
+    /* Checkbox sélectionnée — coche noire sur fond blanc */
+    .card-option.checkbox.selected {
+      background: var(--black);
+      border-color: var(--black);
+    }
+    .card-option.checkbox.selected::after {
+      border-color: var(--white);
+      background: var(--white);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7l3 3 6-6' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 11px 11px;
+    }
+
+
+    /* ════════════════════════
+       SKIP LINK
+    ════════════════════════ */
+    .skip-link {
+      display: inline-block;
+      margin-top: 28px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--gray-500);
+      cursor: pointer;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 150ms ease;
+    }
+    .skip-link:hover { color: var(--gray-900); }
+
+    /* ════════════════════════
+       RECAP — STEP 10
+    ════════════════════════ */
+    .avatar-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+    .recap-card {
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    @media (min-width: 700px) { .recap-card { max-width: 560px; } }
+    .recap-row {
+      display: flex;
+      align-items: flex-start;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--gray-100);
+      gap: 16px;
+    }
+    .recap-row:last-child { border-bottom: none; }
+    .recap-key {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      min-width: 80px;
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .recap-val {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--gray-900);
+      line-height: 1.45;
+      flex: 1;
+    }
+    .recap-val.empty { color: var(--gray-400); font-style: italic; }
+
+    /* ════════════════════════
+       CONFIRMATION
+    ════════════════════════ */
+    .confirm-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .confirm-mark svg { display: block; }
+    .confirm-title {
+      font-family: var(--font-display);
+      font-size: 36px;
+      line-height: 1.08;
+      color: var(--gray-900);
+      margin-bottom: 16px;
+    }
+    @media (min-width: 700px) { .confirm-title { font-size: 48px; } }
+    .confirm-subtitle {
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--gray-500);
+      line-height: 1.6;
+      max-width: 480px;
+    }
+
+    /* ════════════════════════
+       LANDING v3 (step-0)
+    ════════════════════════ */
+    #screen-0.active {
+      display: flex;
+      height: 100dvh;
+      height: 100vh;
+      overflow: hidden;
+      background: #0A0A0A;
+    }
+
+    .s0-layout {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Colonne gauche */
+    .s0-left {
+      flex: 0 0 40%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: min(180px, 18vh) 40px 60px;
+    }
+
+    .s0-logo {
+      font-family: var(--font-segment);
+      font-size: clamp(20px, 2.5vw, 32px);
+      color: #FFFFFF;
+      font-weight: 400;
+      margin-bottom: 72px;
+    }
+
+    .s0-title {
+      font-family: var(--font-segment);
+      font-size: clamp(48px, 6.5vw, 72px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 48px;
+    }
+
+    .s0-sub {
+      font-family: var(--font-body);
+      font-size: clamp(16px, 1.4vw, 20px);
+      line-height: 1.4;
+      color: #FFFFFF;
+      margin-bottom: 48px;
+    }
+
+    .s0-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 12px 24px;
+      background: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      color: #000000;
+      font-family: var(--font-body);
+      font-size: clamp(15px, 1.3vw, 18px);
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 150ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .s0-btn:hover { opacity: 0.88; }
+    .s0-btn:active { opacity: 0.72; }
+
+    /* Colonne droite — grille de timbres */
+    .s0-right {
+      flex: 0 0 60%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .s0-grid-wrap {
+      display: flex;
+      gap: 20px;
+      height: 100%;
+      padding: 0 20px 0 20px;
+    }
+
+    .s0-col {
+      flex: 1;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .s0-col-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: s0-scroll 55s linear infinite;
+    }
+
+    .s0-col--b .s0-col-inner {
+      margin-top: 270px;
+      animation-name: s0-scroll-rev;
+    }
+
+    @keyframes s0-scroll {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-50%); }
+    }
+
+    @keyframes s0-scroll-rev {
+      from { transform: translateY(-50%); }
+      to   { transform: translateY(0); }
+    }
+
+    /* Carte timbre */
+    .stamp-card {
+      flex-shrink: 0;
+      background: #2A2A2A;
+      clip-path: url(#stamp-clip);
+    }
+
+    .stamp-img {
+      display: block;
+      width: calc(100% - 72px);
+      height: clamp(160px, 22vw, 280px);
+      object-fit: cover;
+      margin: 36px 36px 0;
+      border-radius: 2px;
+    }
+
+    .stamp-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 12px 36px 36px;
+    }
+
+    .stamp-name {
+      font-family: var(--font-segment);
+      font-size: clamp(28px, 3.5vw, 48px);
+      color: #FFFFFF;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .stamp-desc {
+      font-family: var(--font-body);
+      font-size: clamp(13px, 1.3vw, 18px);
+      color: rgba(255,255,255,0.75);
+      text-align: right;
+      line-height: 1.35;
+    }
+
+    /* Mobile */
+    @media (max-width: 767px) {
+      #screen-0.active { overflow-y: auto; height: auto; min-height: 100dvh; }
+      .s0-layout { flex-direction: column; height: auto; }
+      .s0-left {
+        flex: none;
+        padding: 48px 24px 32px;
+      }
+      .s0-logo { margin-bottom: 32px; }
+      .s0-title { font-size: clamp(40px, 10vw, 56px); margin-bottom: 24px; }
+      .s0-sub { font-size: 16px; margin-bottom: 28px; }
+      .s0-btn { font-size: 15px; }
+      .s0-right { flex: none; height: 340px; overflow: hidden; }
+      .s0-grid-wrap { padding: 0 16px; gap: 12px; }
+      .s0-col-inner { animation: none; }
+      .s0-col { overflow-x: auto; overflow-y: hidden; }
+      .s0-col-inner {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 12px;
+      }
+      .s0-col--b .s0-col-inner { margin-top: 0; }
+      .s0-col--b { display: none; }
+      .stamp-card { flex-shrink: 0; width: 240px; }
+      .stamp-img { height: 160px; }
+      .stamp-name { font-size: 28px; }
+      .stamp-desc { font-size: 13px; }
+    }
+
+    /* ════════════════════════
+       DIRECTION B — STEP 1
+    ════════════════════════ */
+
+    #screen-1.active,
+    #screen-2.active,
+    #screen-3.active,
+    #screen-4.active,
+    #screen-5.active,
+    #screen-6.active,
+    #screen-7.active,
+    #screen-8.active,
+    #screen-9.active,
+    #screen-10.active {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #0A0A0A;
+      overflow-y: auto;
+    }
+
+    .flow-topbar {
+      background: #0A0A0A;
+      padding: 24px 0 0;
+      border-bottom: 0.5px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+      font-family: var(--font-segment);
+    }
+    .flow-logo {
+      font-family: var(--font-segment);
+      font-size: 18px;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .flow-progress-bar {
+      height: 2px;
+      background: rgba(255,255,255,0.10);
+    }
+    .flow-progress-fill {
+      height: 100%;
+      background: #fff;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .b-layout {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: calc(100vh - 70px);
+      font-family: var(--font-segment);
+    }
+
+    .b-main {
+      display: flex;
+      flex: 1;
+      align-items: center;
+    }
+
+    .b-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      border-top: 0.5px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+    }
+
+    .col-left {
+      width: 38%;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+    .step-eyebrow {
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .step-question {
+      font-family: var(--font-segment);
+      font-size: 32px;
+      line-height: 1.1;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .step-hint {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.65;
+    }
+    .b-footer .btn-back {
+      font-size: 16px;
+      color: #fff;
+      font-family: var(--font-segment);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: opacity 0.15s;
+    }
+    .b-footer .btn-back:hover { opacity: 0.7; }
+
+    .col-right {
+      flex: 1;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+    }
+    .col-right-content {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .field-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .field-label {
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .text-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,0.20);
+      color: #fff;
+      font-size: 22px;
+      font-family: var(--font-segment);
+      padding: 6px 0;
+      width: 100%;
+      outline: none;
+      caret-color: #fff;
+    }
+    .text-input::placeholder {
+      color: rgba(255,255,255,0.18);
+      font-style: italic;
+    }
+    .text-input:focus {
+      border-bottom-color: rgba(255,255,255,0.55);
+    }
+
+    .cards-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sel-card {
+      background: transparent;
+      border: 0.5px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: border-color 0.15s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sel-card:hover { border-color: rgba(255,255,255,0.30); }
+    .sel-card.selected {
+      border: 1.5px solid #fff;
+      background: rgba(255,255,255,0.04);
+    }
+    .sel-card .sel-label {
+      font-size: 16px;
+      color: #fff;
+      font-family: var(--font-segment);
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+    .sel-card .sel-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      font-family: var(--font-segment);
+    }
+    .b-checkbox {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      border-radius: 4px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .sel-card.selected .b-checkbox {
+      background: #fff;
+      border-color: #fff;
+    }
+    .sel-card.selected .b-checkbox::after {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      width: 5px;
+      height: 9px;
+      border-right: 2px solid #0A0A0A;
+      border-bottom: 2px solid #0A0A0A;
+      transform: rotate(45deg);
+    }
+
+    .btn-continue-b {
+      width: fit-content;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(255,255,255,0.45);
+      color: #fff;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 400;
+      cursor: pointer;
+      font-family: var(--font-segment);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn-continue-b:hover {
+      border-color: #fff;
+      background: rgba(255,255,255,0.06);
+    }
+    .btn-continue-b:disabled { opacity: 0.28; cursor: not-allowed; }
+
+    .b-skip-link {
+      display: inline-block;
+      margin-top: 20px;
+      font-family: var(--font-segment);
+      font-size: 16px;
+      color: rgba(255,255,255,0.45);
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .b-skip-link:hover { color: #fff; }
+
+    .cards-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .section-label {
+      font-size: 16px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .pills-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sel-pill {
+      border: 0.5px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 16px;
+      color: #fff;
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.15s;
+      font-family: var(--font-segment);
+      font-weight: 500;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sel-pill:hover { border-color: rgba(255,255,255,0.30); }
+    .sel-pill.selected {
+      border: 1.5px solid #fff;
+      background: rgba(255,255,255,0.04);
+    }
+    .b-radio {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      border-radius: 50%;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .sel-pill.selected .b-radio {
+      background: #fff;
+      border-color: #fff;
+    }
+    .sel-pill.selected .b-radio::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #0A0A0A;
+    }
+
+    /* ════════════════════════
+       PAGE RÉSULTAT
+    ════════════════════════ */
+    #screen-recap.active {
+      display: flex;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #0A0A0A;
+      overflow: hidden;
+    }
+    .result-layout { display: flex; width: 100%; height: 100%; }
+    .result-left {
+      width: 22%;
+      padding: 48px 40px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 40px;
+      flex-shrink: 0;
+    }
+    .result-scroll {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      min-height: 0;
+    }
+    .res-row {
+      display: flex;
+      align-items: center;
+      padding: 48px 32px;
+    }
+    .res-row .res-stamp-wrap {
+      width: 54%;
+      flex-shrink: 0;
+    }
+    .res-row .result-itin-block {
+      flex: 1;
+      padding: 8px 16px 0 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 16px;
+      border-bottom: none;
+      margin-bottom: 0;
+      min-height: 0;
+    }
+    .res-logo { font-family: var(--font-segment); font-size: clamp(20px, 2.5vw, 32px); color: #fff; }
+    .res-profile-block { display: flex; flex-direction: column; gap: 16px; }
+    .res-eyebrow {
+      font-size: 13px;
+      color: rgba(255,255,255,0.40);
+      font-family: var(--font-segment);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .res-profile-name { font-family: var(--font-segment); font-size: clamp(28px, 2.8vw, 44px); color: #fff; line-height: 1.05; font-weight: 700; }
+    .res-profile-desc { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.65; font-family: var(--font-segment); white-space: pre-line; }
+    .res-btn-outline {
+      width: fit-content;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(255,255,255,0.45);
+      color: #fff;
+      background: transparent;
+      font-size: 16px;
+      font-weight: 400;
+      cursor: pointer;
+      font-family: var(--font-segment);
+      transition: border-color 0.15s;
+    }
+    .res-btn-outline:hover { border-color: #fff; }
+    .res-stamp-wrap { position: relative; flex-shrink: 0; }
+    .res-stamp { background: #2A2A2A; clip-path: url(#stamp-clip); padding-top: 36px; }
+    .res-stamp img { display: block; width: calc(100% - 72px); height: clamp(180px, 20vw, 300px); object-fit: cover; margin: 0 36px; border-radius: 2px; }
+    .res-stamp-body { padding: 12px 36px 36px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .res-stamp-name { font-family: var(--font-segment); font-size: clamp(28px, 3vw, 44px); color: #fff; line-height: 1.1; }
+    .res-stamp-keywords { font-family: var(--font-body); font-size: clamp(12px, 1vw, 15px); color: rgba(255,255,255,0.75); text-align: right; line-height: 1.35; }
+    .res-badge {
+      position: absolute;
+      top: 24px;
+      right: -44px;
+      width: 88px;
+      height: 88px;
+      background: #2D39F7;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .res-badge-pct { font-size: 18px; font-weight: 500; font-family: var(--font-segment); line-height: 1.2; }
+    .res-badge-label { font-size: 12px; opacity: 0.85; font-family: var(--font-segment); }
+    .result-itin-block {
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      border-bottom: 0.5px solid rgba(255,255,255,0.08);
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+    }
+    .result-itin-block:last-child { border-bottom: none; margin-bottom: 0; }
+    .res-itin-title { font-size: 20px; font-weight: 500; color: #fff; font-family: var(--font-body); }
+    .res-meta-list { display: flex; flex-direction: column; gap: 8px; list-style: none; padding: 0; }
+    .res-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.70);
+      font-family: var(--font-segment);
+    }
+    .res-meta-item svg { flex-shrink: 0; opacity: 0.60; }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <span class="wordmark">WanderMind</span>
+    </div>
+  </header>
+
+  <!-- PROGRESS — 9 segments -->
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-seg" data-seg="1"></div>
+      <div class="progress-seg" data-seg="2"></div>
+      <div class="progress-seg" data-seg="3"></div>
+      <div class="progress-seg" data-seg="4"></div>
+      <div class="progress-seg" data-seg="5"></div>
+      <div class="progress-seg" data-seg="6"></div>
+      <div class="progress-seg" data-seg="7"></div>
+      <div class="progress-seg" data-seg="8"></div>
+      <div class="progress-seg" data-seg="9"></div>
+      <div class="progress-seg" data-seg="10"></div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 0 — Landing ── -->
+  <div class="screen active" id="screen-0">
+    <div class="s0-layout">
+      <div class="s0-left">
+        <div class="s0-logo">WanderMind</div>
+        <h1 class="s0-title">Des itinéraires<br>sur mesure</h1>
+        <p class="s0-sub">Créez votre profil en quelques étapes et obtenez des itinéraires personnalisés, affinés au fil de vos voyages.</p>
+        <button class="s0-btn" onclick="goToStep(1)">Découvrir mes prochaines destinations →</button>
+      </div>
+      <div class="s0-right">
+        <div class="s0-grid-wrap">
+          <div class="s0-col"><div class="s0-col-inner" id="s0ColA"></div></div>
+          <div class="s0-col s0-col--b"><div class="s0-col-inner" id="s0ColB"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 1 — Direction B ── -->
+  <div class="screen" id="screen-1">
+    <div class="flow-topbar">
+      <div class="flow-logo">WanderMind</div>
+      <div class="flow-progress-bar">
+        <div class="flow-progress-fill"></div>
+      </div>
+    </div>
+    <div class="b-layout">
+      <div class="b-main">
+        <div class="col-left">
+          <h1 class="step-question">On apprend à<br>te connaître.</h1>
+          <p class="step-hint">C'est juste un début, ton profil s'affine à chaque voyage.</p>
+        </div>
+        <div class="col-right">
+          <div class="col-right-content">
+            <div class="field-block">
+              <div class="field-label">Ton prénom ?</div>
+              <input class="text-input" id="firstnameInput" type="text" placeholder="ex. Yasmine" maxlength="40" autocomplete="off" autocorrect="off">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="b-footer">
+        <button class="btn-back" onclick="goToStep(0)">Retour</button>
+        <button class="btn-continue-b" onclick="goToStep(2)" disabled>Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 2 — Direction B — Avec qui ── -->
+  <div class="screen" id="screen-2">
+    <div class="flow-topbar">
+      <div class="flow-logo">WanderMind</div>
+      <div class="flow-progress-bar"><div class="flow-progress-fill"></div></div>
+    </div>
+    <div class="b-layout">
+      <div class="b-main">
+        <div class="col-left">
+          <h1 class="step-question">Tu voyages seul ou accompagné ?</h1>
+          <p class="step-hint">Plusieurs choix possibles.</p>
+        </div>
+        <div class="col-right">
+          <div class="col-right-content">
+            <div class="cards-col">
+              <div class="sel-card" data-group="who" data-value="Seul·e">
+                <div><div class="sel-label">Seul·e</div><div class="sel-sub">Liberté totale</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="who" data-value="En duo">
+                <div><div class="sel-label">En duo</div><div class="sel-sub">Couple ou ami·e</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="who" data-value="En groupe">
+                <div><div class="sel-label">En groupe</div><div class="sel-sub">Amis, famille</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="b-footer">
+        <button class="btn-back" onclick="goToStep(1)">Retour</button>
+        <button class="btn-continue-b" onclick="goToStep(3)" disabled>Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 2 — Direction B — Vibes ── -->
+  <div class="screen" id="screen-3">
+    <div class="flow-topbar">
+      <div class="flow-logo">WanderMind</div>
+      <div class="flow-progress-bar">
+        <div class="flow-progress-fill"></div>
+      </div>
+    </div>
+    <div class="b-layout">
+      <div class="b-main">
+        <div class="col-left">
+          <h1 class="step-question">Qu'est-ce qui te fait vraiment voyager ?</h1>
+          <p class="step-hint">Sélectionne tout ce qui te parle.</p>
+        </div>
+        <div class="col-right">
+          <div class="col-right-content">
+            <div class="cards-grid-2">
+              <div class="sel-card" data-group="vibes" data-value="Aventure">
+                <div><div class="sel-label">Aventure</div><div class="sel-sub">Rando, sport, nature</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="vibes" data-value="Culture">
+                <div><div class="sel-label">Culture</div><div class="sel-sub">Musées, histoire, archi</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="vibes" data-value="Gastronomie">
+                <div><div class="sel-label">Gastronomie</div><div class="sel-sub">Cuisine locale, marchés</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="vibes" data-value="City life">
+                <div><div class="sel-label">City life</div><div class="sel-sub">Villes, tendances, nocturne</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="vibes" data-value="Slow travel">
+                <div><div class="sel-label">Slow travel</div><div class="sel-sub">Plages, bien-être</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="vibes" data-value="Immersion">
+                <div><div class="sel-label">Immersion</div><div class="sel-sub">Locaux, hors des sentiers</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="vibes" data-value="Nature">
+                <div><div class="sel-label">Nature</div><div class="sel-sub">Forêts, déserts, paysages</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="vibes" data-value="Photo & art">
+                <div><div class="sel-label">Photo & art</div><div class="sel-sub">Spots, galeries, créa</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="b-footer">
+        <button class="btn-back" onclick="goToStep(2)">Retour</button>
+        <button class="btn-continue-b" onclick="goToStep(4)" disabled>Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 3 — Direction B — Saisons ── -->
+  <div class="screen" id="screen-4">
+    <div class="flow-topbar">
+      <div class="flow-logo">WanderMind</div>
+      <div class="flow-progress-bar">
+        <div class="flow-progress-fill"></div>
+      </div>
+    </div>
+    <div class="b-layout">
+      <div class="b-main">
+        <div class="col-left">
+          <h1 class="step-question">Quelle est ta saison préférée ?</h1>
+          <p class="step-hint">Sélectionne tout ce qui te correspond.</p>
+        </div>
+        <div class="col-right">
+          <div class="col-right-content">
+            <div class="cards-grid-2">
+              <div class="sel-card" data-group="seasons" data-value="Printemps">
+                <div><div class="sel-label">Printemps</div><div class="sel-sub">Douceur, floraisons</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="seasons" data-value="Été">
+                <div><div class="sel-label">Été</div><div class="sel-sub">Soleil, longues journées</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="seasons" data-value="Automne">
+                <div><div class="sel-label">Automne</div><div class="sel-sub">Couleurs, moins de monde</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="seasons" data-value="Hiver">
+                <div><div class="sel-label">Hiver</div><div class="sel-sub">Neige ou soleil hivernal</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="b-footer">
+        <button class="btn-back" onclick="goToStep(3)">Retour</button>
+        <button class="btn-continue-b" id="btnStepSaisons" onclick="goToStep(5)" disabled>Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 3 — Direction B — Budget & Durée ── -->
+  <div class="screen" id="screen-5">
+    <div class="flow-topbar">
+      <div class="flow-logo">WanderMind</div>
+      <div class="flow-progress-bar">
+        <div class="flow-progress-fill"></div>
+      </div>
+    </div>
+    <div class="b-layout">
+      <div class="b-main">
+        <div class="col-left">
+          <h1 class="step-question">Parlons cash.</h1>
+          <p class="step-hint">Pas de jugement, ça structure l'itinéraire, rien de plus.</p>
+        </div>
+        <div class="col-right">
+          <div class="col-right-content">
+            <div class="pills-wrap">
+              <div class="sel-pill" data-group="budget" data-value="Malin & frugal"><span>Malin &amp; frugal</span><div class="b-radio"></div></div>
+              <div class="sel-pill" data-group="budget" data-value="Bon rapport qualité-prix"><span>Bon rapport qualité-prix</span><div class="b-radio"></div></div>
+              <div class="sel-pill" data-group="budget" data-value="Confortable"><span>Confortable</span><div class="b-radio"></div></div>
+              <div class="sel-pill" data-group="budget" data-value="Je ne compte pas"><span>Je ne compte pas</span><div class="b-radio"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="b-footer">
+        <button class="btn-back" onclick="goToStep(4)">Retour</button>
+        <button class="btn-continue-b" onclick="goToStep(6)" disabled>Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 6 — Durée ── -->
+  <div class="screen" id="screen-6">
+    <div class="flow-topbar">
+      <div class="flow-logo">WanderMind</div>
+      <div class="flow-progress-bar">
+        <div class="flow-progress-fill"></div>
+      </div>
+    </div>
+    <div class="b-layout">
+      <div class="b-main">
+        <div class="col-left">
+          <h1 class="step-question">Pour combien de temps ?</h1>
+          <p class="step-hint">La durée détermine la densité de l'itinéraire.</p>
+        </div>
+        <div class="col-right">
+          <div class="col-right-content">
+            <div class="pills-wrap">
+              <div class="sel-pill" data-group="duration" data-value="Week-end éclair"><span>Week-end éclair</span><div class="b-radio"></div></div>
+              <div class="sel-pill" data-group="duration" data-value="1 semaine"><span>1 semaine</span><div class="b-radio"></div></div>
+              <div class="sel-pill" data-group="duration" data-value="2 semaines"><span>2 semaines</span><div class="b-radio"></div></div>
+              <div class="sel-pill" data-group="duration" data-value="Le plus longtemps possible"><span>Le plus longtemps possible</span><div class="b-radio"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="b-footer">
+        <button class="btn-back" onclick="goToStep(5)">Retour</button>
+        <button class="btn-continue-b" onclick="goToStep(7)" disabled>Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 7 — Rythme ── -->
+  <div class="screen" id="screen-7">
+    <div class="flow-topbar">
+      <div class="flow-logo">WanderMind</div>
+      <div class="flow-progress-bar">
+        <div class="flow-progress-fill"></div>
+      </div>
+    </div>
+    <div class="b-layout">
+      <div class="b-main">
+        <div class="col-left">
+          <h1 class="step-question">Quel est ton rythme de voyage ?</h1>
+          <p class="step-hint">Le rythme structure chaque journée de ton itinéraire.</p>
+        </div>
+        <div class="col-right">
+          <div class="col-right-content">
+            <div class="pills-wrap">
+              <div class="sel-pill" data-group="pace" data-value="À fond"><span>À fond</span><div class="b-radio"></div></div>
+              <div class="sel-pill" data-group="pace" data-value="Équilibré"><span>Équilibré</span><div class="b-radio"></div></div>
+              <div class="sel-pill" data-group="pace" data-value="Slow"><span>Slow</span><div class="b-radio"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="b-footer">
+        <button class="btn-back" onclick="goToStep(6)">Retour</button>
+        <button class="btn-continue-b" onclick="goToStep(8)" disabled>Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 8 — Hébergement ── -->
+  <div class="screen" id="screen-8">
+    <div class="flow-topbar">
+      <div class="flow-logo">WanderMind</div>
+      <div class="flow-progress-bar">
+        <div class="flow-progress-fill"></div>
+      </div>
+    </div>
+    <div class="b-layout">
+      <div class="b-main">
+        <div class="col-left">
+          <h1 class="step-question">Où préfères-tu dormir ?</h1>
+          <p class="step-hint">Plusieurs choix possibles.</p>
+        </div>
+        <div class="col-right">
+          <div class="col-right-content">
+            <div class="cards-grid-2">
+              <div class="sel-card" data-group="accommodation" data-value="Hôtel">
+                <div><div class="sel-label">Hôtel</div><div class="sel-sub">Service, confort</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="accommodation" data-value="Airbnb / appart'">
+                <div><div class="sel-label">Airbnb / appart'</div><div class="sel-sub">Vivre comme un local</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="accommodation" data-value="Auberge">
+                <div><div class="sel-label">Auberge</div><div class="sel-sub">Rencontres, ambiance</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="accommodation" data-value="Camping">
+                <div><div class="sel-label">Camping</div><div class="sel-sub">Ciel étoilé garanti</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="b-footer">
+        <button class="btn-back" onclick="goToStep(7)">Retour</button>
+        <button class="btn-continue-b" onclick="goToStep(9)" disabled>Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 9 — Transport ── -->
+  <div class="screen" id="screen-9">
+    <div class="flow-topbar">
+      <div class="flow-logo">WanderMind</div>
+      <div class="flow-progress-bar">
+        <div class="flow-progress-fill"></div>
+      </div>
+    </div>
+    <div class="b-layout">
+      <div class="b-main">
+        <div class="col-left">
+          <h1 class="step-question">Comment aimes-tu te déplacer sur place ?</h1>
+          <p class="step-hint">Plusieurs choix possibles.</p>
+        </div>
+        <div class="col-right">
+          <div class="col-right-content">
+            <div class="cards-grid-2">
+              <div class="sel-card" data-group="transport" data-value="À pied">
+                <div><div class="sel-label">À pied</div><div class="sel-sub">La meilleure façon de découvrir</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="transport" data-value="Vélo">
+                <div><div class="sel-label">Vélo</div><div class="sel-sub">Libre et écolo</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="transport" data-value="Transports en commun">
+                <div><div class="sel-label">Transports en commun</div><div class="sel-sub">Pratique et local</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="transport" data-value="Voiture de loc'">
+                <div><div class="sel-label">Voiture de loc'</div><div class="sel-sub">Liberté totale</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+              <div class="sel-card" data-group="transport" data-value="Mix">
+                <div><div class="sel-label">Mix</div><div class="sel-sub">S'adapter à chaque situation</div></div>
+                <div class="b-checkbox"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="b-footer">
+        <button class="btn-back" onclick="goToStep(8)">Retour</button>
+        <button class="btn-continue-b" onclick="goToStep(10)" disabled>Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 5 — Direction B — Contraintes ── -->
+  <div class="screen" id="screen-10">
+    <div class="flow-topbar">
+      <div class="flow-logo">WanderMind</div>
+      <div class="flow-progress-bar">
+        <div class="flow-progress-fill"></div>
+      </div>
+    </div>
+    <div class="b-layout">
+      <div class="b-main">
+        <div class="col-left">
+          <h1 class="step-question">Des besoins particuliers pour tes déplacements ?</h1>
+          <p class="step-hint">Optionnel. Tu peux compléter depuis ton profil.</p>
+        </div>
+        <div class="col-right">
+          <div class="col-right-content">
+            <div class="field-block">
+              <div class="pills-wrap">
+                <div class="sel-pill" data-group="mobility" data-value="Standard"><span>Standard</span><div class="b-radio"></div></div>
+                <div class="sel-pill" data-group="mobility" data-value="Accessibilité PMR"><span>Accessibilité PMR</span><div class="b-radio"></div></div>
+                <div class="sel-pill" data-group="mobility" data-value="Avec jeunes enfants"><span>Avec jeunes enfants</span><div class="b-radio"></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="b-footer">
+        <button class="btn-back" onclick="goToStep(9)">Retour</button>
+        <button class="btn-continue-b" onclick="goToStep('recap')">Continuer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RÉSULTATS ── -->
+  <div class="screen" id="screen-recap">
+    <div class="result-layout">
+      <div class="result-left">
+        <div class="res-logo">WanderMind</div>
+        <div class="res-profile-block">
+          <div class="res-eyebrow">Ton profil voyageur</div>
+          <div class="res-profile-name" id="resProfileName">—</div>
+          <p class="res-profile-desc" id="resProfileDesc">—</p>
+        </div>
+        <button class="res-btn-outline">En savoir plus</button>
+      </div>
+      <div class="result-scroll" id="resultRows"></div>
+    </div>
+  </div>
+
+  <!-- ── CONFIRMATION ── -->
+  <div id="screen-confirm">
+    <div class="confirm-body">
+      <div class="confirm-mark">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M4 10.5L8.5 15L16 6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1 class="confirm-title" id="confirmTitle">Bienvenue dans le club.</h1>
+      <p class="confirm-subtitle">Ton profil est enregistré. Ton premier itinéraire, celui qui te ressemble vraiment, arrive en quelques secondes.</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="app-cta" id="appCta">
+    <div class="cta-inner">
+      <button class="btn-continue" id="btnContinue">Continuer</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const state = {
+    firstname: '', who: [], vibes: [], seasons: [], budget: [], duration: [],
+    pace: [], accommodation: [], transport: [], mobility: [], diet: []
+  };
+
+  const SINGLE_SELECT = new Set(['budget', 'duration', 'pace', 'mobility']);
+  const TOTAL_STEPS = 10;
+  let currentStep = 0;
+
+  // ── Navigation ──
+  function goToStep(step) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelector('#screen-confirm').classList.remove('active');
+
+    const isLanding = step === 0;
+    document.querySelector('.app-header').classList.toggle('hidden', isLanding);
+    document.querySelector('.progress-wrap').classList.toggle('hidden', isLanding);
+    document.querySelector('#appCta').classList.toggle('hidden', isLanding);
+    document.documentElement.style.overflow = isLanding ? 'hidden' : '';
+
+    const screenId = step === 'recap' ? 'screen-recap' : `screen-${step}`;
+    const target = document.querySelector(`#${screenId}`);
+    if (!target) return;
+
+    target.classList.add('active');
+    window.scrollTo(0, 0);
+
+    currentStep = step;
+    updateProgress();
+    syncUI();
+    updateCTA();
+    if (step === 'recap') buildRecap();
+  }
+
+  function showConfirm() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.querySelector('#screen-confirm').classList.add('active');
+    currentStep = 'confirm';
+    updateProgress();
+    updateCTA();
+    window.scrollTo(0, 0);
+
+    const name = state.firstname.trim();
+    document.querySelector('#confirmTitle').textContent =
+      name ? `${name}, bienvenue dans le club.` : 'Bienvenue dans le club.';
+  }
+
+  // ── Progress ──
+  function updateProgress() {
+    const filled = typeof currentStep === 'number' ? currentStep : TOTAL_STEPS;
+    document.querySelectorAll('.progress-seg').forEach(seg => {
+      seg.classList.toggle('filled', parseInt(seg.dataset.seg) <= filled);
+    });
+    const pct = typeof currentStep === 'number' ? Math.round(currentStep / TOTAL_STEPS * 100) : 100;
+    document.querySelectorAll('.flow-progress-fill').forEach(el => { el.style.width = pct + '%'; });
+  }
+
+  // ── Validation ──
+  function isValid() {
+    switch (currentStep) {
+      case 1: return state.firstname.trim().length > 0;
+      case 2: return state.who.length > 0;
+      case 3: return state.vibes.length > 0;
+      case 4: return state.seasons.length > 0;
+      case 5: return state.budget.length > 0;
+      case 6: return state.duration.length > 0;
+      case 7: return state.pace.length > 0;
+      case 8: return state.accommodation.length > 0;
+      case 9: return state.transport.length > 0;
+      default: return true; // étape 10, recap, confirm
+    }
+  }
+
+  // ── CTA ──
+  function updateCTA() {
+    const btn = document.querySelector('#btnContinue');
+    const valid = isValid();
+    btn.disabled = !valid;
+
+    if (currentStep === 'confirm') {
+      btn.textContent = 'Générer mon premier itinéraire →';
+      btn.classList.add('ready');
+    } else if (currentStep === 'recap') {
+      btn.textContent = 'Enregistrer mon profil';
+      btn.classList.toggle('ready', true);
+      btn.disabled = false;
+    } else if (currentStep === 1 && valid) {
+      btn.textContent = "C'est parti →";
+      btn.classList.add('ready');
+    } else {
+      btn.textContent = 'Continuer';
+      btn.classList.toggle('ready', false);
+    }
+    document.querySelectorAll('.btn-continue-b').forEach(b => { b.disabled = !valid; });
+  }
+
+  document.querySelector('#btnContinue').addEventListener('click', () => {
+    if (currentStep === 'confirm') {
+      console.log('[WanderMind] Générer itinéraire →', JSON.parse(JSON.stringify(state)));
+      return;
+    }
+    if (currentStep === 'recap') { showConfirm(); return; }
+    if (currentStep === TOTAL_STEPS) { goToStep('recap'); return; }
+    goToStep(currentStep + 1);
+  });
+
+
+  // ── Selections ──
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-group]');
+    if (!el) return;
+    const { group, value } = el.dataset;
+
+    if (SINGLE_SELECT.has(group)) {
+      document.querySelectorAll(`[data-group="${group}"]`).forEach(n => n.classList.remove('selected'));
+      el.classList.add('selected');
+      state[group] = [value];
+    } else {
+      if (el.classList.contains('selected')) {
+        el.classList.remove('selected');
+        state[group] = state[group].filter(v => v !== value);
+      } else {
+        el.classList.add('selected');
+        state[group].push(value);
+      }
+    }
+    console.log('[WanderMind state]', JSON.parse(JSON.stringify(state)));
+    updateCTA();
+  });
+
+  // ── Input ──
+  document.querySelector('#firstnameInput').addEventListener('input', function() {
+    state.firstname = this.value;
+    console.log('[WanderMind state]', JSON.parse(JSON.stringify(state)));
+    updateCTA();
+  });
+
+  // ── Sync UI ← state ──
+  function syncUI() {
+    document.querySelectorAll('[data-group]').forEach(el => {
+      el.classList.toggle('selected',
+        !!(state[el.dataset.group] && state[el.dataset.group].includes(el.dataset.value)));
+    });
+    document.querySelector('#firstnameInput').value = state.firstname;
+  }
+
+  // ── Résultats ──
+  const PROFILS = {
+    contemplatif: { nom: 'Le Contemplatif', desc: "Tu ne voyages pas pour tout voir. Tu voyages pour vraiment ressentir. Un endroit, du temps, et la liberté de t'y perdre." },
+    architecte:   { nom: "L'Architecte",    desc: "Tu planifies tout, jusqu'aux pauses café. Chaque voyage est une œuvre. Chaque détail, une décision." },
+    resident:     { nom: 'Le Résident',     desc: "Tu loues un appart, tu fais tes courses au marché local.\nTu n'es pas touriste, tu es temporairement local." },
+    cartographe:  { nom: 'Le Cartographe',  desc: "Tu collectionnes les pays comme d'autres les livres. Chaque voyage ajoute un chapitre à une géographie personnelle." },
+    chasseur:     { nom: 'Le Chasseur',     desc: "Si c'est sur TripAdvisor, c'est déjà trop tard. Tu trouves les endroits avant tout le monde." },
+    narrateur:    { nom: 'Le Narrateur',    desc: "Tu voyages pour avoir des histoires à raconter. Ce que tu cherches, c'est le détail qui change tout." },
+    stratege:     { nom: 'Le Stratège',     desc: "Tu maximises chaque euro et chaque heure. Un itinéraire dense, malin, qui tient la route. Toujours." },
+  };
+
+  const ITINERAIRES = [
+    { destination: 'Lofoten', desc1: 'Côtes sauvages', desc2: 'Aurores boréales',
+      photo: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=640&h=440&fit=crop',
+      match: 97, titre: 'De Oslo aux îles Lofoten',
+      voyageurs: 'Solo ou duo', duree: '10 à 14 jours', hebergement: 'Rorbuer (cabanes de pêcheurs)',
+      rythme: 'Équilibré · 2 à 3 activités/jour', immanquables: 'Flakstad, Henningsvær, aurores boréales' },
+    { destination: 'Tokyo', desc1: 'Ville lumière', desc2: 'Culture et gastronomie',
+      photo: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=640&h=440&fit=crop',
+      match: 92, titre: 'De Tokyo à Kyoto en shinkansen',
+      voyageurs: 'Solo, duo ou groupe', duree: '12 à 16 jours', hebergement: 'Ryokan à Kyoto, hôtel à Tokyo',
+      rythme: 'Dense · 4 à 5 étapes/jour', immanquables: 'Shibuya, Fushimi Inari, Arashiyama' },
+    { destination: 'Porto', desc1: 'Quartiers locaux', desc2: 'Gastronomie',
+      photo: 'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=640&h=440&fit=crop',
+      match: 89, titre: 'Porto immersif en 3 semaines',
+      voyageurs: 'Solo ou duo', duree: '3 semaines', hebergement: 'Airbnb dans Bonfim ou Cedofeita',
+      rythme: 'Slow · 1 à 2 activités/jour', immanquables: 'Marché do Bolhão, vallée du Douro, Foz' },
+    { destination: 'Maroc', desc1: 'Médinas', desc2: 'Désert',
+      photo: 'https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=640&h=440&fit=crop',
+      match: 85, titre: 'Maroc impérial en 9 jours',
+      voyageurs: 'Duo ou groupe', duree: '9 jours', hebergement: 'Riads en médina',
+      rythme: 'Équilibré · 3 activités/jour', immanquables: 'Fès, Chefchaouen, Merzouga, Marrakech' },
+    { destination: 'Albanie', desc1: 'Riviera secrète', desc2: 'Villages ottomans',
+      photo: 'https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=640&h=440&fit=crop',
+      match: 81, titre: 'Albanie côtière en 9 jours',
+      voyageurs: 'Solo ou duo', duree: '9 jours', hebergement: 'Guesthouses locales',
+      rythme: 'Libre · improvisation bienvenue', immanquables: 'Berat, Riviera, Gjirokastër' },
+    { destination: 'Géorgie', desc1: 'Svanétie', desc2: 'Monastères',
+      photo: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?w=640&h=440&fit=crop',
+      match: 78, titre: 'Géorgie profonde en 10 jours',
+      voyageurs: 'Solo ou duo', duree: '10 jours', hebergement: 'Guesthouses en montagne',
+      rythme: 'Aventureux · randonnées quotidiennes', immanquables: 'Mestia, Tbilissi vieille ville, Kazbegi' },
+  ];
+
+  const RES_ICONS = {
+    voyageurs:    `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="6.5" cy="5" r="2.5" stroke="white" stroke-width="1.4"/><path d="M1.5 14.5c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="white" stroke-width="1.4" stroke-linecap="round"/><circle cx="13" cy="5" r="2" stroke="white" stroke-width="1.4"/><path d="M16.5 14.5c0-2.21-1.34-4.1-3.25-4.74" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+    duree:        `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="3.5" width="14" height="13" rx="2" stroke="white" stroke-width="1.4"/><path d="M2 7.5h14" stroke="white" stroke-width="1.4"/><path d="M6 2v3M12 2v3" stroke="white" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+    hebergement:  `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 8.5L9 2l7 6.5" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 7.5v7a1 1 0 001 1h2.5v-3.5h3v3.5H13a1 1 0 001-1v-7" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    rythme:       `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 2L5 10h5L7 16l8-8.5h-5L11 2z" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    immanquables: `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.85 4.1 4.65.4-3.5 3 1.1 4.5L9 11.6 5.9 14l1.1-4.5-3.5-3 4.65-.4L9 2z" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  };
+
+  function detectProfil() {
+    const v = state.vibes;
+    const s = { contemplatif: 0, architecte: 0, resident: 0, cartographe: 0, chasseur: 0, narrateur: 0, stratege: 0 };
+    if (v.includes('Slow travel'))  { s.contemplatif += 2; }
+    if (v.includes('Nature'))       { s.contemplatif += 1; s.narrateur += 1; }
+    if (v.includes('Culture'))      { s.architecte += 2; s.cartographe += 1; }
+    if (v.includes('Photo & art'))  { s.architecte += 1; s.narrateur += 1; }
+    if (v.includes('Immersion'))    { s.resident += 2; s.chasseur += 1; }
+    if (v.includes('Gastronomie'))  { s.resident += 1; s.stratege += 1; }
+    if (v.includes('City life'))    { s.cartographe += 1; s.stratege += 1; }
+    if (v.includes('Aventure'))     { s.narrateur += 2; s.chasseur += 1; }
+    return Object.entries(s).sort((a, b) => b[1] - a[1])[0][0];
+  }
+
+  function buildRecap() {
+    const profil = PROFILS[detectProfil()];
+    document.querySelector('#resProfileName').textContent = profil.nom;
+    document.querySelector('#resProfileDesc').textContent = profil.desc;
+
+    const itins = [...ITINERAIRES].sort((a, b) => b.match - a.match);
+
+    document.querySelector('#resultRows').innerHTML = itins.map(it => `
+      <div class="res-row">
+        <div class="res-stamp-wrap">
+          <div class="res-stamp">
+            <img src="${it.photo}" alt="${it.destination}" loading="lazy">
+            <div class="res-stamp-body">
+              <span class="res-stamp-name">${it.destination}</span>
+              <span class="res-stamp-keywords">${it.desc1}<br>${it.desc2}</span>
+            </div>
+          </div>
+          <div class="res-badge"><span class="res-badge-pct">${it.match}%</span><span class="res-badge-label">match</span></div>
+        </div>
+        <div class="result-itin-block">
+          <div class="res-itin-title">${it.titre}</div>
+          <ul class="res-meta-list">
+            <li class="res-meta-item">${RES_ICONS.voyageurs}<span>${it.voyageurs}</span></li>
+            <li class="res-meta-item">${RES_ICONS.duree}<span>${it.duree}</span></li>
+            <li class="res-meta-item">${RES_ICONS.hebergement}<span>${it.hebergement}</span></li>
+            <li class="res-meta-item">${RES_ICONS.rythme}<span>${it.rythme}</span></li>
+            <li class="res-meta-item">${RES_ICONS.immanquables}<span>${it.immanquables}</span></li>
+          </ul>
+          <button class="res-btn-outline">Découvrir →</button>
+        </div>
+      </div>`).join('');
+  }
+
+  // ── Init ──
+  // Injecter radio/checkbox sur chaque carte selon le groupe
+  document.querySelectorAll('.card-option').forEach(el => {
+    el.classList.add(SINGLE_SELECT.has(el.dataset.group) ? 'radio' : 'checkbox');
+  });
+
+  // Démarrer sur la landing (step 0) — header/progress/CTA masqués
+  document.querySelector('.app-header').classList.add('hidden');
+  document.querySelector('.progress-wrap').classList.add('hidden');
+  document.querySelector('#appCta').classList.add('hidden');
+
+  // ── Landing v3 — grille timbres ──
+  const DEST_INFO = {
+    'Tokyo.png':            { name: 'Japon',    desc: 'Rail pass<br>3 villes, 3 ambiances' },
+    'Georgie profonde.png': { name: 'Géorgie',  desc: 'Svanétie<br>Monastères' },
+    'Albanie cotiere.png':  { name: 'Albanie',  desc: 'Riviera secrète<br>Villages ottomans' },
+    'Maroc sentiers.png':   { name: 'Maroc',    desc: 'Marrakech<br>Désert de nuit' },
+    'Porto.png':            { name: 'Porto',    desc: 'Quartiers méconnus<br>Marchés animés' },
+    'Oaxaca profond.png':   { name: 'Oaxaca',   desc: 'Artisanat<br>Fêtes locales' },
+    'Lofoten.png':          { name: 'Lofoten',  desc: 'Côtes sauvages<br>Aurores boréales' },
+    'Istanbul.png':         { name: 'Istanbul', desc: 'Bosphore<br>Bazars' },
+  };
+  const COL_A = ['Tokyo.png','Georgie profonde.png','Albanie cotiere.png','Maroc sentiers.png'];
+  const COL_B = ['Porto.png','Oaxaca profond.png','Lofoten.png','Istanbul.png'];
+
+  const makeStampCard = p => {
+    const d = DEST_INFO[p];
+    return `<div class="stamp-card"><img src="${p}" alt="${d.name}" class="stamp-img"><div class="stamp-body"><span class="stamp-name">${d.name}</span><span class="stamp-desc">${d.desc}</span></div></div>`;
+  };
+
+  function buildS0Grid() {
+    document.getElementById('s0ColA').innerHTML = [...COL_A, ...COL_A].map(makeStampCard).join('');
+    document.getElementById('s0ColB').innerHTML = [...COL_B, ...COL_B].map(makeStampCard).join('');
+  }
+
+  // ── Stamp clip-path (Subtract.svg normalisé en objectBoundingBox) ──
+  (function () {
+    const W = 502, H = 493;
+    const raw = "M29.8477 0C33.1272 5.89009 39.4148 9.87597 46.6348 9.87598C53.8547 9.87598 60.1423 5.89009 63.4219 0H77.0312C80.3108 5.89009 86.5984 9.87598 93.8184 9.87598C101.038 9.87597 107.326 5.89009 110.605 0H124.215C127.494 5.89008 133.782 9.87598 141.002 9.87598C148.222 9.87597 154.51 5.89009 157.789 0H171.397C174.677 5.89007 180.965 9.87582 188.185 9.87598C195.405 9.87598 201.693 5.89022 204.973 0H218.581C221.861 5.89007 228.148 9.87582 235.368 9.87598C242.588 9.87598 248.877 5.89022 252.156 0H265.765C269.044 5.89007 275.332 9.87584 282.552 9.87598C289.772 9.87598 296.06 5.89023 299.34 0H312.948C316.228 5.89007 322.516 9.87584 329.735 9.87598C336.955 9.87598 343.244 5.89023 346.523 0H360.132C363.411 5.89008 369.699 9.87585 376.919 9.87598C384.139 9.87598 390.428 5.89023 393.707 0H407.315C410.595 5.89008 416.883 9.87585 424.103 9.87598C431.323 9.87598 437.611 5.89023 440.891 0H454.499C457.779 5.89009 464.066 9.87596 471.286 9.87598C478.506 9.87598 484.794 5.89008 488.073 0H501.462V17.2109C494.974 20.2929 490.488 26.9044 490.488 34.5645C490.488 42.2245 494.975 48.836 501.462 51.918V64.3945C494.974 67.4765 490.488 74.088 490.488 81.748C490.488 89.4081 494.974 96.0196 501.462 99.1016V111.578C494.974 114.66 490.488 121.272 490.488 128.932C490.488 136.592 494.975 143.202 501.462 146.284V158.761C494.974 161.843 490.488 168.455 490.488 176.115C490.488 183.775 494.975 190.386 501.462 193.468V205.944C494.974 209.026 490.488 215.639 490.488 223.299C490.488 230.959 494.975 237.569 501.462 240.651V253.128C494.974 256.21 490.488 262.822 490.488 270.482C490.488 278.142 494.975 284.753 501.462 287.835V300.312C494.974 303.393 490.488 310.006 490.488 317.666C490.488 325.326 494.975 331.937 501.462 335.019V347.495C494.974 350.577 490.488 357.189 490.488 364.85C490.488 372.509 494.975 379.12 501.462 382.202V394.679C494.974 397.761 490.488 404.372 490.488 412.032C490.488 419.692 494.975 426.304 501.462 429.386V441.862C494.974 444.944 490.488 451.556 490.488 459.216C490.488 466.876 494.975 473.487 501.462 476.569V492.684H484.251C481.169 486.196 474.557 481.711 466.896 481.711C459.237 481.711 452.625 486.196 449.543 492.684H437.067C433.985 486.196 427.373 481.711 419.713 481.711C412.053 481.711 405.441 486.196 402.359 492.684H389.884C386.802 486.196 380.19 481.711 372.53 481.711C364.87 481.711 358.259 486.196 355.177 492.684H342.7C339.618 486.196 333.007 481.711 325.347 481.711C317.687 481.711 311.075 486.196 307.993 492.684H295.517C292.435 486.196 285.823 481.711 278.163 481.711C270.503 481.711 263.892 486.196 260.81 492.684H248.333C245.251 486.196 238.64 481.711 230.979 481.711C223.319 481.711 216.708 486.196 213.626 492.684H201.149C198.067 486.196 191.456 481.711 183.796 481.711C176.136 481.711 169.524 486.196 166.442 492.684H153.967C150.885 486.196 144.272 481.711 136.612 481.711C128.952 481.711 122.341 486.196 119.259 492.684H106.783C103.701 486.196 97.0896 481.711 89.4297 481.711C81.7696 481.711 75.1571 486.196 72.0752 492.684H59.5996C56.5177 486.196 49.906 481.711 42.2461 481.711C34.586 481.711 27.9735 486.196 24.8916 492.684H0V476.003C5.88992 472.723 9.875 466.436 9.875 459.216C9.87488 451.996 5.89021 445.707 0 442.428V428.82C5.89013 425.541 9.875 419.252 9.875 412.032C9.87486 404.812 5.89021 398.524 0 395.244V381.637C5.88998 378.357 9.87482 372.069 9.875 364.85C9.875 357.629 5.89034 351.34 0 348.061V334.453C5.88998 331.174 9.87486 324.886 9.875 317.666C9.875 310.446 5.89036 304.156 0 300.877V287.27C5.88998 283.99 9.87489 277.702 9.875 270.482C9.875 263.262 5.89015 256.974 0 253.694V240.086C5.88999 236.806 9.87493 230.519 9.875 223.299C9.875 216.079 5.89018 209.79 0 206.511V192.902C5.88999 189.623 9.87496 183.335 9.875 176.115C9.875 168.895 5.8902 162.607 0 159.327V145.719C5.88999 142.439 9.875 136.152 9.875 128.932C9.875 121.712 5.89022 115.423 0 112.144V98.5352C5.88997 95.2556 9.875 88.9679 9.875 81.748C9.87496 74.528 5.89022 68.2395 0 64.96V51.3516C5.88995 48.072 9.875 41.7843 9.875 34.5645C9.87493 27.3445 5.89021 21.0559 0 17.7764V0H29.8477Z";
+
+    const tokens = raw.match(/[MCHVLZz]|[-+]?[0-9]*\.?[0-9]+(?:[eE][-+]?[0-9]+)?/g);
+    let out = '', cmd = '', idx = 0;
+    for (const t of tokens) {
+      if (/[MCHVLZz]/.test(t)) { cmd = t.toUpperCase(); idx = 0; out += t; }
+      else {
+        const n = parseFloat(t);
+        const s = cmd === 'H' ? (n / W) : cmd === 'V' ? (n / H) : (idx % 2 === 0 ? n / W : n / H);
+        idx++;
+        out += ' ' + s.toFixed(6);
+      }
+    }
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden');
+    const defs = document.createElementNS(ns, 'defs');
+    const cp = document.createElementNS(ns, 'clipPath');
+    cp.id = 'stamp-clip';
+    cp.setAttribute('clipPathUnits', 'objectBoundingBox');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', out);
+    cp.appendChild(path); defs.appendChild(cp); svg.appendChild(defs);
+    document.body.insertBefore(svg, document.body.firstChild);
+  })();
+
+  buildS0Grid();
+  document.documentElement.style.overflow = 'hidden';
+
+  updateProgress();
+  updateCTA();
+</script>
+</body>
+</html>
